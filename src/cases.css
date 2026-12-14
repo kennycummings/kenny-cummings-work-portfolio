@@ -219,8 +219,7 @@
   border-radius: 50%;
   background: var(--soft);
 }
-.gallery button:hover,
-.video button:hover .button {
+.gallery button:hover {
   background: var(--gold);
 }
 .thumbs {
@@ -235,28 +234,31 @@
 .thumbs img {
   border-radius: 5px;
 }
-.video,
-.video button,
-.video iframe {
+.terralus-media {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.terralus-media a {
+  min-height: 44px;
+}
+.video video {
   width: 100%;
+  height: auto;
   aspect-ratio: 16/9;
   display: block;
-  border: 0;
-  position: relative;
-  overflow: hidden;
+  background: var(--ink);
   border-radius: 14px;
 }
-.video img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.video figcaption {
+  flex-wrap: wrap;
+  padding-top: 14px;
+  font-size: 15px;
+  gap: 8px;
 }
-.video span {
-  position: absolute;
-  bottom: 9%;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
+.video figcaption a {
+  font-size: inherit;
+  border-bottom: 2px solid var(--gold);
 }
 .demo > .row {
   flex-wrap: wrap;

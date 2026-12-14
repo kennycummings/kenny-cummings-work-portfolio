@@ -305,9 +305,33 @@ function Archwake() {
   );
 }
 
+const trailerBase = '/assets/video/terralus/20261212/Terralus-Gameplay-Trailer-45s';
+
+function TerralusTrailer() {
+  return (
+    <figure className="video" id="trailer">
+      <video
+        controls
+        playsInline
+        preload="none"
+        width="1920"
+        height="1080"
+        aria-label="Terralus gameplay trailer, 45 seconds"
+        poster={trailerBase + '-cover.jpg'}
+        src={trailerBase + '.mp4'}
+      >
+        <track kind="captions" src={trailerBase + '.en.vtt'} srcLang="en" label="English" />
+      </video>
+      <figcaption className="row">
+        <strong>Gameplay trailer · 0:45</strong>
+        <External href={trailerBase + '.mp4'}>Open video</External>
+      </figcaption>
+    </figure>
+  );
+}
+
 function Terralus() {
   const [index, set] = useState(0);
-  const [playing, play] = useState(false);
   const current = scenes[index];
   const shift = (n) => set((i) => (i + n + scenes.length) % scenes.length);
   return (
@@ -369,36 +393,17 @@ function Terralus() {
       </section>
       <Story title="Sound and story">
         <p>
-          I composed the original music and integrated it with dialogue, cutscenes and exploration. The
-          trailer shows how the score fits the shift from traveling across the map to fighting alongside
-          a companion.
+          I composed the music and integrated it with dialogue, cutscenes and exploration. In the
+          trailer, listen for the shift from a quiet campfire conversation to the crossing into Atlex
+          and the party’s next battle.
         </p>
-        <External href="https://www.youtube.com/watch?v=EyzAn_0Ka_Q">Watch on YouTube</External>
       </Story>
-      <div className="video">
-        {playing ? (
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/EyzAn_0Ka_Q?autoplay=1"
-            title="Official Terralus gameplay trailer"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-        ) : (
-          <button type="button" onClick={() => play(true)}>
-            <img loading="lazy" src={img + 'terralus/feature-20260930.webp'} alt="" />
-            <span className="button gold">
-              <Icon name="play" />
-              Play trailer · 1:00
-            </span>
-          </button>
-        )}
-      </div>
+      <TerralusTrailer />
       <Story title="The game website">
         <p>
           I built the React site to let visitors explore the world, meet the party and register interest
-          in playtesting. I added keyboard focus styles, reduced-motion support and a trailer that waits
-          for a click before loading YouTube.
+          in playtesting. I added keyboard focus styles, reduced-motion support and a trailer that loads
+          when visitors press play.
         </p>
         <External href="https://playterralus.com/">Explore the game site</External>
       </Story>
@@ -439,9 +444,14 @@ export default function CaseStudy({ item }) {
                 </a>
               )}
               {item.slug === 'terralus' && (
-                <a className="link" href="#screenshots">
-                  Screenshots <Icon name="down" size={17} />
-                </a>
+                <div className="terralus-media">
+                  <a className="link" href="#trailer">
+                    <Icon name="play" size={16} /> Trailer
+                  </a>
+                  <a className="link" href="#screenshots">
+                    Screenshots <Icon name="down" size={17} />
+                  </a>
+                </div>
               )}
             </div>
           </div>

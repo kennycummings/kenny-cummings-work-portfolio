@@ -390,10 +390,9 @@
     width: min(60%, 220px);
     justify-self: center;
   }
-  .video .button {
+  .video figcaption {
     font-size: 13px;
-    min-height: 36px;
-    padding: 8px 14px;
+    padding-top: 10px;
   }
   .detail {
     padding-bottom: 10px;
