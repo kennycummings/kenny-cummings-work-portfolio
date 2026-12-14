@@ -1,44 +1,21 @@
-# Kenny Cummings Work Portfolio
+# Kenny Cummings portfolio
 
-## Purpose
+[Public site](https://kennycummingsportfolio.netlify.app/)
 
-The Kenny Cummings Work Portfolio is a showcase of Kenny Cummings' skills, projects, and work experiences. It provides visitors with insights into his background, expertise in web development, and a glimpse into his projects.
+The portfolio uses React, Vite and a static HTML document for each page. Regular links let the browser open a new page at the top and restore scroll position on Back. The mobile menu, filters, galleries and walkthrough use React.
 
-## Features and Functionality
+## Local review
 
-- **Home Page:** Introduces visitors to the portfolio and provides a brief overview of Kenny Cummings' skills and passion for web development.
+Use Node 22 or later. Install with `npm ci`, then run `npm run dev` for local edits. Check a release with `npm run lint`, `npm run build` and `npm run preview`. The build writes to `build/`. Preview serves the local files on the loopback interface.
 
-- **About Me:** Offers a detailed description of Kenny Cummings' background, including his experience in web development, digital marketing, ecommerce, product management, and category management.
+## Maintenance
 
-- **Projects:** Showcases professional web content work, Archwake (a React Native / Expo fitness RPG), Terralus (a Godot fantasy JRPG), and additional web development projects.
+- Edit the case summaries, dates, screen descriptions, and page metadata in `src/data/work.js`.
+- Edit the longer examples in `src/components/CaseStudy.jsx`. Use the project’s slug to associate an article with its data.
+- Keep both résumé formats under `public/assets/` with the existing filenames. Update the Word document and export its PDF together.
+- Source notes for images are in [Project media](docs/PROJECT-MEDIA.md). Keep public sharing cards under `public/assets/share/`.
+- The route generator writes HTML, sitemap and robots files. `public/_redirects` preserves earlier project URLs on Netlify.
 
-- **Archwake & Terralus:** Dedicated case studies with current branding, project features, artwork/gameplay galleries, official product links, and the current Terralus gameplay trailer. Legacy portfolio URLs redirect to the renamed pages. See [project media sources](docs/PROJECT-MEDIA.md).
+## Credits
 
-- **Contact:** Displays contact information, allowing visitors to connect with Kenny Cummings via LinkedIn, email, or phone.
-
-- **Navigation:** Includes a navigation bar for easy access to different sections of the portfolio.
-
-- **Footer:** Features a footer with a credit line indicating that the portfolio was made by Kenny Cummings.
-
-## Styling
-
-The portfolio incorporates a clean and modern design with a consistent color scheme and responsive layout. The use of Flexbox ensures proper alignment and spacing.
-
-## Contributors
-
-Kenny Cummings led the way.
-
-Dennis Itua helped with alignment and final touches with the site.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
-## Deployment Link
-
-https://main--voluble-alpaca-edfc7c.netlify.app/
-
-## Screenshot
-
-<img src="./public/assets/images/kenny-cummings-work-portfolio-homepage.png" alt="Screenshot of homepage">
-
+Kenny Cummings led development. Dennis Itua helped with alignment and finishing touches on the earlier site. The code is covered by the [MIT license](LICENSE). Manrope is bundled with its [font license](public/assets/fonts/manrope-license.txt).

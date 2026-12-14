@@ -1,41 +1,28 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-
-import Header from './components/Header.jsx';
-import Footer from './components/Footer.jsx';
-
 import Home from './components/Home.jsx';
-import AboutMe from './components/AboutMe.jsx';
-import Projects from './components/Projects.jsx';
-import Terralus from './components/Terralus.jsx';
-import Archwake from './components/Archwake.jsx';
-import Contact from './components/Contact.jsx';
+import { Projects, About, Contact } from './components/Pages.jsx';
+import { Header, Footer, PageIntro } from './components/Shared.jsx';
+import CaseStudy from './components/CaseStudy.jsx';
+import { work } from './data/work.js';
 
-import './App.css';
-
-function App() {
+function Missing() {
   return (
-    <Router>
-      <div className="app-shell">
-        <Header />
-
-        <main className="app-main">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<AboutMe />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/terralus" element={<Terralus />} />
-            <Route path="/archwake" element={<Archwake />} />
-            <Route path="/indevelopment" element={<Navigate to="/terralus" replace />} />
-            <Route path="/daily-fitness-quest" element={<Navigate to="/archwake" replace />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </main>
-
-        <Footer />
-      </div>
-    </Router>
+    <PageIntro label="404" heading="Page not found">
+      <a className="button gold" href="/projects">
+        See my work
+      </a>
+    </PageIntro>
   );
 }
-
-export default App;
+export default function App({ page }) {
+  const project = work.find((item) => item.slug === page);
+  const Page = { '': Home, projects: Projects, about: About, contact: Contact }[page] || Missing;
+  return (
+    <>
+      <Header page={page} />
+      <main tabIndex="-1" id="main">
+        {project ? <CaseStudy item={project} /> : <Page />}
+      </main>
+      <Footer page={page} />
+    </>
+  );
+}
