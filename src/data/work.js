@@ -139,13 +139,50 @@ export const walkthrough = [
   ],
 ];
 
+const gallery = img + 'terralus/20261212/';
 export const scenes = [
-  ['01-forest-battle', 'Active-time battle commands'],
-  ['resonance', 'Caden and Asher use Burning Blossoms'],
-  ['03-world', 'Exploring the world map'],
-  ['04-sailing', 'Sailing between regions'],
-  ['05-party', 'Party and equipment management'],
-  ['06-status', 'Character progression and status'],
-  ['alblanca', 'Exploring Alblanca'],
-  ['07-title', 'The title screen'],
-];
+  {
+    id: '01-active-time-combat',
+    title: 'Active-time combat',
+    alt: 'Caden’s command menu is open in the forest while Asher and Kiera charge their turns.',
+  },
+  {
+    id: '02-sailing-into-atlex',
+    title: 'Sailing into Atlex',
+    alt: 'A ship sails west between the mainland pier and the island dock below Atlex.',
+  },
+  {
+    id: '03-burning-blossoms',
+    title: 'Burning Blossoms!',
+    alt: 'Caden and Asher unleash a wave of red petals during a Resonance attack.',
+  },
+  {
+    id: '04-asyri-market',
+    title: 'Asyri Market',
+    alt: 'Brielle warns Caden that one potion will not be enough for the journey east.',
+  },
+  {
+    id: '05-garrix-prisoner-rescue',
+    title: 'Garrix’s execution order',
+    alt: 'Asher targets Garrix with two enemy actions left to save the prisoners.',
+  },
+  {
+    id: '06-exploring-alblanca',
+    title: 'Exploring Alblanca',
+    alt: 'Caden follows the prisoners’ trail past ruined pillars in the sands of Alblanca.',
+  },
+  {
+    id: '07-aegis-constellation',
+    title: 'Aegis Constellation',
+    alt: 'A constellation takes shape between Jordan and Emilia as they combine their abilities.',
+  },
+  {
+    id: '08-world-map',
+    title: 'World map exploration',
+    alt: 'Caden travels from Asyri Market toward Darcanian Forest with the world minimap in the upper left.',
+  },
+].map((scene) => ({
+  ...scene,
+  src: gallery + scene.id + '.png',
+  thumbnail: gallery + 'thumbs/' + scene.id + '.webp',
+}));

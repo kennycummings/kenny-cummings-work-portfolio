@@ -12,6 +12,6 @@ The new portfolio uses the November 10, 2026 Word résumé as its source. The pu
 
 ## Original asset credits
 
-The Terralus feature image comes from Guardian Kenny Studios. The eight gallery captures come from the [game site](https://playterralus.com/) and the trailer is [hosted on YouTube](https://www.youtube.com/watch?v=EyzAn_0Ka_Q). The game is inspired by the novel Awoken.
+The Terralus feature image comes from Guardian Kenny Studios. The eight gallery images are the original 1920 × 1080 PNGs from the December 12, 2026 Steam offline preview, in manifest order. This version includes the updated Atlex crossing and world minimap. The 240 × 135 WebP thumbnails are for navigation only. The [game site](https://playterralus.com/) and [YouTube trailer](https://www.youtube.com/watch?v=EyzAn_0Ka_Q) are separate from this gallery. The game is inspired by the novel Awoken.
 
 Archwake portrait studies come from the October 9, 2026 product site. The Archwake mark is the original app branding. No custom illustration is presented as an app capture.

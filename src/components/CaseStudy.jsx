@@ -308,7 +308,7 @@ function Archwake() {
 function Terralus() {
   const [index, set] = useState(0);
   const [playing, play] = useState(false);
-  const [src, caption] = scenes[index];
+  const current = scenes[index];
   const shift = (n) => set((i) => (i + n + scenes.length) % scenes.length);
   return (
     <>
@@ -324,6 +324,7 @@ function Terralus() {
         </p>
       </Story>
       <section
+        id="screenshots"
         aria-label="Terralus gameplay gallery"
         className="gallery"
         onKeyDown={(e) => {
@@ -332,12 +333,17 @@ function Terralus() {
         }}
       >
         <figure>
-          <a href={img + 'terralus/' + src + '.png'} target="_blank" rel="noreferrer">
+          <a
+            href={current.src}
+            target="_blank"
+            rel="noreferrer"
+            title="Open the full-resolution screenshot in a new tab"
+          >
             <img
               width="1920"
               height="1080"
-              src={img + 'terralus/' + src + '.png'}
-              alt={caption}
+              src={current.src}
+              alt={current.alt}
               loading="lazy"
             />
           </a>
@@ -346,7 +352,7 @@ function Terralus() {
               <Icon name="back" />
             </button>
             <span aria-live="polite">
-              {index + 1} / {scenes.length} · {caption}
+              {index + 1} / {scenes.length} · {current.title}
             </span>
             <button aria-label="Next screenshot" onClick={() => shift(1)}>
               <Icon />
@@ -354,9 +360,9 @@ function Terralus() {
           </figcaption>
         </figure>
         <div className="thumbs">
-          {scenes.map(([id, title], n) => (
+          {scenes.map(({ id, title, thumbnail }, n) => (
             <button key={id} onClick={() => set(n)} aria-label={title} aria-pressed={n === index}>
-              <img src={img + 'terralus/' + id + '.png'} alt="" loading="lazy" />
+              <img width="240" height="135" src={thumbnail} alt="" loading="lazy" />
             </button>
           ))}
         </div>
@@ -430,6 +436,11 @@ export default function CaseStudy({ item }) {
               {item.slug === 'archwake' && (
                 <a className="link" href="#walkthrough">
                   Walkthrough <Icon name="down" size={17} />
+                </a>
+              )}
+              {item.slug === 'terralus' && (
+                <a className="link" href="#screenshots">
+                  Screenshots <Icon name="down" size={17} />
                 </a>
               )}
             </div>
